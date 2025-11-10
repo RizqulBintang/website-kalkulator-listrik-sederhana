@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Biaya Listrik Modern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="card">
+    <button class="toggle-theme" id="themeToggle">🌙</button>
+    <h1>Kalkulator Biaya Listrik</h1>
+
+    <label>Daya (Watt)</label>
+    <input type="number" id="daya" placeholder="contoh: 245" inputmode="numeric" />
+    <small class="warning" id="warnDaya">⚠️ Harap isi kolom Daya (Watt)</small>
+
+    <label>Jam pemakaian per hari</label>
+    <input type="number" id="jam" placeholder="contoh: 8" inputmode="numeric" />
+    <small class="warning" id="warnJam">⚠️ Harap isi kolom Jam per Hari</small>
+
+    <label>Jumlah hari per bulan</label>
+    <input type="number" id="hari" placeholder="contoh: 30" inputmode="numeric" />
+    <small class="warning" id="warnHari">⚠️ Harap isi kolom Hari per Bulan</small>
+
+    <label>Tarif listrik (Rp/kWh)</label>
+    <select id="tarif">
+      <option value="">Pilih tarif</option>
+      <option value="415">Rp 415 - 450 VA</option>
+      <option value="605">Rp 605 - 900 VA</option>
+      <option value="1352">Rp 1.352 - 900 VA Non Subsidi</option>
+      <option value="1444.7">Rp 1.444,70 - 1300-2200 VA</option>
+      <option value="1699.53">Rp 1.699,53 - 3500-5500 VA</option>
+      <option value="1699.53">Rp 1.699,53 - 6000 VA</option>
+      <option value="1444.7">Rp 1.444,70 - Bisnis 6600 VA</option>
+    </select>
+    <small class="warning" id="warnTarif">⚠️ Harap pilih tarif listrik</small>
+
+    <div class="btn-group">
+      <button onclick="hitungBiaya()">Hitung Biaya</button>
+      <button class="btn-secondary" onclick="resetForm()">Reset</button>
+      <button class="btn-secondary" id="btnPDF" disabled>Export PDF</button>
+    </div>
+
+    <div class="result" id="hasil">
+      <p>Masukkan data di atas untuk menghitung biaya.</p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
